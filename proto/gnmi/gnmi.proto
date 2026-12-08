@@ -314,6 +314,17 @@ message Subscription {
   // regardless of whether the suppress_redundant flag is set to true.
   // This value is specified as an unsigned 64-bit integer in nanoseconds
   uint64 heartbeat_interval = 5;
+  // Indicates whether the specified path and its subordinate hierarchy
+  // (subtree) should be omitted from the telemetry stream. When true, this
+  // subscription acts as a negative filter or pruning rule against broader
+  // overlapping or wildcard paths in the same SubscriptionList.
+  //
+  // An exclusion path MUST be a subordinate (child) path of at least one
+  // inclusive subscription in the request; if an exclusion path does not match
+  // under any included path, the target MUST reject the subscription request
+  // (e.g., returning gRPC status INVALID_ARGUMENT). Defaults to false
+  // (include).
+  bool exclude = 6;
 }
 
 // SubscriptionMode is the mode of the subscription, specifying how the
