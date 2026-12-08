@@ -314,6 +314,27 @@ message Subscription {
   // regardless of whether the suppress_redundant flag is set to true.
   // This value is specified as an unsigned 64-bit integer in nanoseconds
   uint64 heartbeat_interval = 5;
+  // Specifies the interval in nanoseconds at which continuous or
+  // non-event-driven data nodes (e.g., counters, dynamic gauges, or timestamps
+  // lacking the 'oc-ext:telemetry-on-change' schema annotation) are streamed
+  // within an ON_CHANGE subscription.
+  //
+  // This enables unified subtree subscriptions where discrete state transitions
+  // (e.g., operational status changes) are emitted immediately as events occur,
+  // while continuous metrics under the same path are coalesced and published at
+  // a bounded cadence.
+  //
+  // - Applicable only to ON_CHANGE subscriptions. Targets MUST reject or ignore
+  //   this field for SAMPLE subscriptions (which use 'sample_interval').
+  // - A value of 0 indicates target-default behavior (such as suppressing
+  //   continuous leaves or applying target-defined rate limits), maintaining
+  //   backward compatibility with proto3 zero-value semantics.
+  // - Discrete event-driven nodes (e.g., annotated with
+  //   'oc-ext:telemetry-on-change') bypass this timer and emit immediately upon
+  //   value change.
+  // - Does not modify 'heartbeat_interval', which continues to govern periodic
+  //   synchronization for all subscribed paths.
+  uint64 continuous_interval = 8;
 }
 
 // SubscriptionMode is the mode of the subscription, specifying how the
