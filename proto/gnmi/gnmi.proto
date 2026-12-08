@@ -314,6 +314,22 @@ message Subscription {
   // regardless of whether the suppress_redundant flag is set to true.
   // This value is specified as an unsigned 64-bit integer in nanoseconds
   uint64 heartbeat_interval = 5;
+  // Indicates whether continuous or volatile leaves (e.g., monotonically
+  // increasing packet counters, dynamic gauges) are suppressed from emitting
+  // updates in an ON_CHANGE subscription.
+  //
+  // When true, the target suppresses on-change stream notifications for nodes
+  // that do not represent discrete event-driven state transitions (such as
+  // leaves lacking the 'oc-ext:telemetry-on-change' schema annotation).
+  //
+  // - Applicable only to ON_CHANGE subscriptions. Targets MUST ignore or reject
+  //   this option for other subscription modes.
+  // - Defaults to false (all on-change data is streamed unfiltered), ensuring
+  //   backward compatibility with existing clients in proto3.
+  // - Setting this flag does not affect initial sync notifications or updates
+  //   emitted per 'heartbeat_interval', which continue to cover all data nodes
+  //   under the subscribed path.
+  bool suppress_continuous = 7;
 }
 
 // SubscriptionMode is the mode of the subscription, specifying how the
