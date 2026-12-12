@@ -43,7 +43,7 @@ limitations under the License.
 //
 // The generic function Check may be used in place of Code or
 // Substring or when comparing against another error or for simple
-// existance of an error:
+// existence of an error:
 //
 //	testCases := []struct {
 //		...
