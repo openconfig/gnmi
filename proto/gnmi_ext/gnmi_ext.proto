@@ -35,6 +35,7 @@ message Extension {
     Commit commit = 4;                          // Commit confirmed extension.
     Depth depth = 5;                            // Depth extension.
     ConfigSubscription config_subscription = 6; // Config Subscription extension.
+    DataTypeFilter data_type_filter = 7;        // DataType filter extension.
   }
 }
 
@@ -189,4 +190,27 @@ message ConfigSubscriptionSyncDone {
   // If true indicates that the server is done processing the updates related to the
   // commit_confirm_id and/or server_commit_id.
   bool done = 3;
+}
+
+// DataTypeFilter allows clients to restrict the types of data tree elements
+// returned in a Subscribe RPC, mirroring GetRequest.DataType semantics.
+// The filter is applied to all paths in the SubscribeRequest.
+// The document about gNMI DataType filter can be found at
+// https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-datatype-filter.md
+message DataTypeFilter {
+  // Type of elements within the data tree, mirroring gnmi.GetRequest.DataType
+  // (gNMI Specification Section 3.3.1).
+  enum DataType {
+    ALL = 0;     // All data elements (behaves as if extension were omitted).
+    CONFIG = 1;  // Config (rw) only elements.
+    STATE = 2;   // State (ro) only elements.
+    // Data elements marked in the schema as operational. This refers to data
+    // elements whose value relates to the state of processes or interactions
+    // running on the device.
+    OPERATIONAL = 3;
+  }
+  // The type of data being requested.
+  // Value of ALL (0) means no filtering and behaves the same as if the
+  // extension was not specified.
+  DataType type = 1;
 }
